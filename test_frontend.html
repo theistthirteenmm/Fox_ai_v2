@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Fox AI Frontend</title>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <h1>Test Fox AI Frontend Issues</h1>
+    <div id="status"></div>
+    <button onclick="testWebSocket()">Test WebSocket</button>
+    <button onclick="testHTTP()">Test HTTP</button>
+    
+    <script>
+        const socket = io();
+        let currentMessageStartTime = null;
+        
+        socket.on('connect', () => {
+            document.getElementById('status').innerHTML += '<p>✅ WebSocket connected</p>';
+        });
+        
+        socket.on('disconnect', (reason) => {
+            document.getElementById('status').innerHTML += `<p>❌ WebSocket disconnected: ${reason}</p>`;
+        });
+        
+        socket.on('response', (data) => {
+            if (currentMessageStartTime) {
+                const elapsed = Date.now() - currentMessageStartTime;
+                document.getElementById('status').innerHTML += `<p>✅ Response received in ${elapsed}ms</p>`;
+                currentMessageStartTime = null;
+            }
+        });
+        
+        function testWebSocket() {
+            currentMessageStartTime = Date.now();
+            socket.emit('message', { message: 'تست WebSocket' });
+        }
+        
+        function testHTTP() {
+            const startTime = Date.now();
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: 'تست HTTP' })
+            })
+            .then(response => response.json())
+            .then(data => {
+                const elapsed = Date.now() - startTime;
+                document.getElementById('status').innerHTML += `<p>✅ HTTP response received in ${elapsed}ms</p>`;
+            })
+            .catch(error => {
+                document.getElementById('status').innerHTML += `<p>❌ HTTP error: ${error}</p>`;
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "birth_date": "2026-01-02T23:17:04.402Z",
+  "age_in_days": 2,
+  "intelligence_level": 1.2,
+  "experience_points": 160,
+  "personality_development": {
+    "wisdom": 1,
+    "empathy": 1,
+    "knowledge": 1.3200000000000003,
+    "humor": 1
+  },
+  "milestones": [
+    {
+      "id": "first_hundred",
+      "description": "🎉 اولین 100 تعامل!",
+      "achieved_at": "2026-01-05T15:37:05.932Z",
+      "experience_at_time": 100
+    }
+  ]
+}

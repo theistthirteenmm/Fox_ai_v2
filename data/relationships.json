@@ -1,0 +1,17 @@
+{
+  "master_hamed": {
+    "name": "حامد",
+    "relationship": "master",
+    "intimacy": 10,
+    "trust_level": 10,
+    "isMaster": true
+  },
+  "mM80vOiKwqMp5_5WAAAB": {
+    "name": "رادین",
+    "relationship": "پسر",
+    "intimacy": 10,
+    "trust_level": 10,
+    "connectedToMaster": true,
+    "temp": false
+  }
+}

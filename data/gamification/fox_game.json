@@ -1,0 +1,24 @@
+{
+  "fox_level": 2,
+  "experience": 105,
+  "achievements": [
+    {
+      "id": "first_chat",
+      "name": "اولین مکالمه",
+      "earned_date": "2026-01-01T20:23:02.536472"
+    },
+    {
+      "id": "chatty",
+      "name": "پرحرف",
+      "earned_date": "2026-01-01T21:21:09.055494"
+    }
+  ],
+  "stats": {
+    "conversations": 21,
+    "questions_answered": 0,
+    "things_learned": 0,
+    "days_active": 0,
+    "friendship_points": 10
+  },
+  "last_updated": "2026-01-02T17:21:53.496000"
+}

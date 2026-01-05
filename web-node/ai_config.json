@@ -1,0 +1,43 @@
+{
+  "openai": {
+    "api_key": "",
+    "model": "gpt-3.5-turbo",
+    "enabled": false
+  },
+  "anthropic": {
+    "api_key": "",
+    "model": "claude-3-haiku-20240307",
+    "enabled": false
+  },
+  "google": {
+    "api_key": "",
+    "model": "gemini-pro",
+    "enabled": false
+  },
+  "huggingface": {
+    "api_key": "YOUR_HUGGINGFACE_TOKEN_HERE",
+    "model": "microsoft/DialoGPT-medium",
+    "enabled": true
+  },
+  "baidu": {
+    "api_key": "",
+    "secret_key": "",
+    "model": "ernie-bot-turbo",
+    "enabled": false
+  },
+  "alibaba": {
+    "api_key": "",
+    "model": "qwen-turbo",
+    "enabled": false
+  },
+  "zhipu": {
+    "api_key": "",
+    "model": "glm-4",
+    "enabled": false
+  },
+  "moonshot": {
+    "api_key": "",
+    "model": "moonshot-v1-8k",
+    "enabled": false
+  }
+}

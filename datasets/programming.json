@@ -1,0 +1,27 @@
+[
+  {
+    "q": "React چیست؟",
+    "a": "React یک کتابخانه JavaScript برای ساخت رابط کاربری است که توسط Facebook توسعه داده شده. با استفاده از کامپوننت‌ها کار می‌کند و Virtual DOM دارد.",
+    "category": "programming"
+  },
+  {
+    "q": "تفاوت Python و JavaScript چیست؟",
+    "a": "Python زبان سمت سرور و علم داده است، JavaScript برای وب و فرانت‌اند. Python ساده‌تر و خواناتر، JavaScript سریع‌تر در مرورگر.",
+    "category": "programming"
+  },
+  {
+    "q": "Git چیست؟",
+    "a": "Git سیستم کنترل نسخه توزیع شده است که تغییرات کد را ردیابی می‌کند. با دستورات commit، push، pull کار می‌کند.",
+    "category": "programming"
+  },
+  {
+    "q": "API چیست؟",
+    "a": "API یا Application Programming Interface واسط برنامه‌نویسی است که اجازه ارتباط بین نرم‌افزارهای مختلف را می‌دهد.",
+    "category": "programming"
+  },
+  {
+    "q": "Docker چیست؟",
+    "a": "Docker پلتفرم کانتینرسازی است که اجازه بسته‌بندی اپلیکیشن‌ها با تمام وابستگی‌هایشان را می‌دهد.",
+    "category": "programming"
+  }
+]

@@ -1,0 +1,100 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Logs
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+temp/
+
+# User data (keep structure, ignore content)
+data/database/*.db
+data/profiles/*
+!data/profiles/.gitkeep
+data/analytics/*
+!data/analytics/.gitkeep
+data/notifications/*
+!data/notifications/.gitkeep
+
+# Large files (>1MB) - exclude from git
+*.log
+download.log
+
+# Datasets (large files - exclude from git)
+datasets/*.json
+!datasets/sample_dataset.json
+!datasets/daily_conversation.json
+!datasets/emotional_dataset.json
+!datasets/programming.json
+!datasets/knowledge_dataset.json
+
+# Large Wikipedia files
+*.xml.bz2
+*.xml
+fawiki-*
+wikipedia_*
+
+# Any file larger than 1MB
+*.dump
+*.sql
+*.csv
+*.tsv
+
+# Backup files
+*.bak
+*.backup

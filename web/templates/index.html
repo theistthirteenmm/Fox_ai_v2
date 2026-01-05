@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>🦊 Fox - دستیار هوش مصنوعی شخصی</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="theme-color" content="#2c3e50">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="/static/manifest.json">
+</head>
+<body>
+    <div class="container">
+        <header class="chat-header">
+            <h1>🦊 Fox - دستیار هوش مصنوعی شخصی</h1>
+            <div class="header-controls">
+                <button id="micTest" class="mic-test" title="تست میکروفن" onclick="testMicrophone()">
+                    🎤
+                </button>
+                <button id="ttsToggle" class="tts-toggle" title="خاموش/روشن کردن صدا">
+                    🔊
+                </button>
+                <div class="status" id="status">
+                    <span class="status-dot offline"></span>
+                    <span>در حال اتصال...</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="chat-container">
+            <div class="messages" id="messages">
+                <div class="message assistant">
+                    <div class="message-content">
+                        سلام! من Fox هستم، دستیار هوش مصنوعی شخصی شما. چطور می‌تونم کمکتون کنم؟
+                    </div>
+                    <div class="message-time" id="welcome-time"></div>
+                </div>
+            </div>
+            
+            <div class="typing-indicator" id="typing" style="display: none;">
+                <div class="fox-avatar">🦊</div>
+                <div class="typing-content">
+                    <div class="typing-text">Fox در حال تایپ...</div>
+                    <div class="typing-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="browser-info" id="browserInfo" style="display: none;">
+                <div class="info-message">
+                    🎤 برای استفاده از میکروفن:
+                    <br>• از Chrome، Edge یا Firefox استفاده کنید
+                    <br>• اجازه دسترسی به میکروفن را بدهید
+                    <br>• اگه کار نکرد، متن را تایپ کنید
+                </div>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <div class="input-wrapper">
+                <button id="voiceButton" title="ضبط صوتی">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 1C10.34 1 9 2.34 9 4V12C9 13.66 10.34 15 12 15C13.66 15 15 13.66 15 12V4C15 2.34 13.66 1 12 1Z" fill="currentColor"/>
+                        <path d="M19 10V12C19 16.42 15.42 20 11 20H9V22H15C19.42 22 23 18.42 23 14V10H19Z" fill="currentColor"/>
+                        <path d="M5 10V12C5 15.31 7.69 18 11 18V20C6.58 20 3 16.42 3 12V10H5Z" fill="currentColor"/>
+                    </svg>
+                </button>
+                <textarea 
+                    id="messageInput" 
+                    placeholder="پیام خود را بنویسید یا روی میکروفون کلیک کنید..."
+                    rows="1"
+                ></textarea>
+                <button id="sendButton" disabled>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M2 21L23 12L2 3V10L17 12L2 14V21Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+    <script>
+        function testMicrophone() {
+            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                navigator.mediaDevices.getUserMedia({ audio: true })
+                    .then(function(stream) {
+                        alert('✅ میکروفن کار میکند!\n\nحالا میتونید از دکمه میکروفن در پایین استفاده کنید.');
+                        stream.getTracks().forEach(track => track.stop());
+                    })
+                    .catch(function(error) {
+                        let message = '❌ مشکل در دسترسی به میکروفن:\n\n';
+                        switch(error.name) {
+                            case 'NotAllowedError':
+                                message += '🔒 اجازه دسترسی داده نشده\n\n🔧 راه حل:\n1. روی آیکون قفل کنار آدرس کلیک کنید\n2. میکروفن را "اجازه" دهید\n3. صفحه را refresh کنید';
+                                break;
+                            case 'NotFoundError':
+                                message += '🎤 میکروفن پیدا نشد\n\nلطفاً میکروفن را وصل کنید';
+                                break;
+                            case 'NotReadableError':
+                                message += '⚠️ میکروفن توسط برنامه دیگری استفاده میشود';
+                                break;
+                            default:
+                                message += error.message;
+                        }
+                        alert(message);
+                    });
+            } else {
+                alert('❌ مرورگر شما از میکروفن پشتیبانی نمیکند\n\nلطفاً از Chrome، Firefox یا Edge استفاده کنید');
+            }
+        }
+    </script>
+</body>
+</html>

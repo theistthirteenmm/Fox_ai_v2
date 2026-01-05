@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦊 Fox AI - Complete Interface</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazir:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+        
+        .main-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            grid-template-rows: auto 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 1400px;
+            height: 95vh;
+        }
+        
+        /* Header */
+        .header {
+            grid-column: 1 / -1;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .status-item {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+        
+        .sidebar h3 {
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(45deg, #e3f2fd, #f3e5f5);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+        }
+        
+        .stat-number {
+            font-size: 20px;
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        /* Chat Area */
+        .chat-container {
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .chat-header {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-info {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+        }
+        
+        .chat-area {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            scroll-behavior: smooth;
+            max-height: 500px;
+        }
+        
+        .message {
+            margin: 15px 0;
+            padding: 18px 24px;
+            border-radius: 20px;
+            max-width: 80%;
+            animation: fadeIn 0.3s ease-in;
+            word-wrap: break-word;
+            position: relative;
+            font-size: 16px;
+            line-height: 1.7;
+            font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .user-message {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+            box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+            font-size: 16px;
+            font-weight: 500;
+        }
+        
+        .bot-message {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            margin-right: auto;
+            box-shadow: 0 4px 15px rgba(40,167,69,0.3);
+            white-space: pre-line;
+            line-height: 1.8;
+            font-size: 16px;
+            font-weight: 400;
+        }
+        
+        .bot-message h3, .bot-message h4 {
+            margin: 15px 0 8px 0;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .bot-message ul, .bot-message ol {
+            margin: 12px 0;
+            padding-left: 25px;
+        }
+        
+        .bot-message li {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        
+        .bot-message code {
+            background: rgba(255,255,255,0.2);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: 'Courier New', 'Consolas', monospace;
+            font-size: 14px;
+        }
+        
+        .message-meta {
+            font-size: 11px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+        
+        .learning-indicator {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ffc107;
+            color: #000;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        
+        .input-area {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            gap: 15px;
+            background: white;
+            position: relative;
+        }
+        
+        .input-container {
+            flex: 1;
+            position: relative;
+        }
+        
+        #messageInput {
+            width: 100%;
+            padding: 18px 24px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            font-family: 'Vazir', 'Tahoma', 'Arial', sans-serif;
+            outline: none;
+            transition: all 0.3s ease;
+            line-height: 1.5;
+        }
+        
+        #messageInput:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+        
+        /* Command suggestions */
+        .command-suggestions {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+        }
+        
+        .command-suggestions.show {
+            display: block;
+        }
+        
+        .suggestion-item {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .suggestion-item:hover {
+            background: #f8f9fa;
+        }
+        
+        .suggestion-item.active {
+            background: #e3f2fd;
+        }
+        
+        .suggestion-command {
+            font-weight: bold;
+            color: #007bff;
+        }
+        
+        .suggestion-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .voice-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Vazir', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .voice-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        .voice-btn.recording {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+            animation: pulse 1.5s infinite;
+        }
+        
+        .voice-btn.speaking {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .voice-settings {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .voice-setting {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .voice-setting input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #ff6b6b;
+        }
+        
+        .voice-setting input[type="range"] {
+            flex: 1;
+            accent-color: #ff6b6b;
+        }
+        
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #6c757d, #495057);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .typing {
+            display: none;
+            padding: 10px 20px;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+        }
+        
+        .typing.show { display: block; }
+        
+        /* Commands Panel */
+        .commands-panel {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+        
+        .command-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.2s ease;
+        }
+        
+        .command-btn:hover {
+            background: #f0f8ff;
+            border-color: #007bff;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto 1fr;
+            }
+            
+            .sidebar {
+                order: 3;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                gap: 10px;
+                height: 100vh;
+                padding: 5px;
+            }
+            
+            .header {
+                padding: 15px;
+            }
+            
+            .status-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .message { max-width: 90%; }
+            .input-area { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🦊 Fox AI - Complete Interface</h1>
+            <p>دستیار هوش مصنوعی با یادگیری و حافظه</p>
+            <div class="status-bar">
+                <div class="status-item" id="connectionStatus">🟢 آنلاین</div>
+                <div class="status-item" id="learningStatus">🧠 یادگیری فعال</div>
+                <div class="status-item" id="memoryStatus">💾 حافظه فعال</div>
+                <div class="status-item" id="userStatus">👤 کاربر شناسایی شده</div>
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <h3>📊 آمار سیستم</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="messageCount">0</div>
+                    <div class="stat-label">پیام‌ها</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="learningCount">0</div>
+                    <div class="stat-label">سن Fox</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="memoryCount">0</div>
+                    <div class="stat-label">حافظه</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="sessionTime">0</div>
+                    <div class="stat-label">دقیقه</div>
+                </div>
+            </div>
+            
+            <h3>🎯 قابلیت‌ها</h3>
+            <div class="feature-card">
+                <strong>🧠 یادگیری هوشمند</strong><br>
+                <small>از هر مکالمه یاد می‌گیرم</small>
+            </div>
+            <div class="feature-card">
+                <strong>💾 حافظه دائمی</strong><br>
+                <small>همه چیز رو یادم می‌مونه</small>
+            </div>
+            <div class="feature-card">
+                <strong>🎭 شخصیت تطبیقی</strong><br>
+                <small>با سبک شما هماهنگ می‌شم</small>
+            </div>
+            <div class="feature-card">
+                <strong>🎤 کنترل صوتی</strong><br>
+                <small>صحبت کنید و بشنوید</small>
+            </div>
+            
+            <h3>🔊 تنظیمات صوتی</h3>
+            <div class="voice-settings">
+                <label class="voice-setting">
+                    <input type="checkbox" id="autoSpeakToggle" onchange="toggleAutoSpeak()">
+                    <span>خواندن خودکار پاسخ‌ها</span>
+                </label>
+            </div>
+            
+            <h3>⚡ دستورات کامل</h3>
+            <div class="commands-panel">
+                <h4>📊 اطلاعات</h4>
+                <button class="command-btn" onclick="sendQuickCommand('/help')">❓ راهنما</button>
+                <button class="command-btn" onclick="sendQuickCommand('/status')">📊 وضعیت کامل</button>
+                <button class="command-btn" onclick="sendQuickCommand('/memory')">💾 حافظه</button>
+                <button class="command-btn" onclick="sendQuickCommand('/history')">📜 تاریخچه</button>
+                <button class="command-btn" onclick="sendQuickCommand('/learning')">🧠 آمار یادگیری</button>
+                <button class="command-btn" onclick="sendQuickCommand('/dbstats')">💾 آمار دیتابیس</button>
+                <button class="command-btn" onclick="sendQuickCommand('/datasets')">📚 دیتاست‌ها</button>
+                <button class="command-btn" onclick="sendQuickCommand('/version')">🔢 نسخه</button>
+                <button class="command-btn" onclick="sendQuickCommand('/info')">ℹ️ اطلاعات سیستم</button>
+                
+                <h4>🌐 اینترنت</h4>
+                <button class="command-btn" onclick="sendQuickCommand('/ask چطور برنامه‌نویسی یاد بگیرم؟')">🤖 پرسش از AI</button>
+                <button class="command-btn" onclick="sendQuickCommand('/web آب و هوای تهران')">🌐 جستجوی وب</button>
+                <button class="command-btn" onclick="sendQuickCommand('/aiconfig')">🔧 تنظیمات AI</button>
+                
+                <h4>🎭 شخصیت و کاربران</h4>
+                <button class="command-btn" onclick="sendQuickCommand('/profile')">👤 پروفایل</button>
+                <button class="command-btn" onclick="sendQuickCommand('/age')">🦊 سن Fox</button>
+                <button class="command-btn" onclick="sendQuickCommand('/relationships')">👫 روابط</button>
+                <button class="command-btn" onclick="sendQuickCommand('/users')">👥 کاربران</button>
+                
+                <h4>🧠 یادگیری</h4>
+                <button class="command-btn" onclick="sendQuickCommand('/teach')">📚 آموزش</button>
+                <button class="command-btn" onclick="sendQuickCommand('/recall')">🔍 یادآوری</button>
+                
+                <h4>⚙️ تنظیمات</h4>
+                <button class="command-btn" onclick="sendQuickCommand('/models')">🤖 مدل‌ها</button>
+                <button class="command-btn" onclick="sendQuickCommand('/clear')">🗑️ پاک کردن</button>
+                <button class="command-btn" onclick="sendQuickCommand('/config')">⚙️ تنظیمات</button>
+                <button class="command-btn" onclick="sendQuickCommand('/performance')">⚡ عملکرد</button>
+                <button class="command-btn" onclick="sendQuickCommand('/system')">🖥️ سیستم</button>
+                <button class="command-btn" onclick="sendQuickCommand('/backup')">💾 پشتیبان</button>
+                <button class="command-btn" onclick="sendQuickCommand('/stats')">📈 آمار</button>
+            </div>
+        </div>
+        
+        <!-- Chat Container -->
+        <div class="chat-container">
+            <div class="chat-header">
+                <div>
+                    <strong>🦊 Fox AI Chat</strong>
+                </div>
+                <div class="chat-info">
+                    <span id="responseTime">⚡ 0ms</span>
+                    <span id="aiModel">🤖 Fox AI</span>
+                </div>
+            </div>
+            
+            <div class="chat-area" id="chatArea">
+                <div class="message bot-message">
+                    🦊 سلام! من Fox هستم - دستیار هوش مصنوعی که یاد می‌گیره!<br><br>
+                    <strong>قابلیت‌های من:</strong><br>
+                    • 🧠 از مکالمات یاد می‌گیرم<br>
+                    • 💾 همه چیز رو یادم می‌مونه<br>
+                    • 🎭 شخصیتم با شما تطبیق پیدا می‌کنه<br>
+                    • 👤 شما رو می‌شناسم<br><br>
+                    چطور میتونم کمکتون کنم؟
+                    <div class="learning-indicator">یادگیری</div>
+                </div>
+            </div>
+            
+            <div class="typing" id="typing">🦊 Fox در حال فکر کردن و یادگیری...</div>
+            
+            <div class="input-area">
+                <div class="input-container">
+                    <div class="command-suggestions" id="commandSuggestions"></div>
+                    <input type="text" id="messageInput" placeholder="پیام یا دستور خود را بنویسید... (/ برای دستورات)" />
+                </div>
+                <div class="button-group">
+                    <button class="voice-btn" id="recordBtn" onclick="toggleRecording()" title="ضبط صدا">🎤 ضبط</button>
+                    <button class="voice-btn" id="speakBtn" onclick="toggleSpeaking()" title="خواندن پاسخ">🔊 بخوان</button>
+                    <button class="btn btn-secondary" id="clearBtn">پاک کردن</button>
+                    <button class="btn btn-primary" id="sendButton">ارسال</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="voice-system.js"></script>
+    <script>
+        const socket = io({
+            timeout: 20000,
+            transports: ['websocket', 'polling'],
+            upgrade: true,
+            rememberUpgrade: true
+        });
+        const chatArea = document.getElementById('chatArea');
+        const messageInput = document.getElementById('messageInput');
+        const sendButton = document.getElementById('sendButton');
+        const clearBtn = document.getElementById('clearBtn');
+        
+        // متغیر global برای ردیابی زمان شروع پیام
+        let currentMessageStartTime = null;
+        let httpFallbackTimeout = null;
+        
+        // Stats elements
+        const messageCount = document.getElementById('messageCount');
+        const learningCount = document.getElementById('learningCount');
+        const memoryCount = document.getElementById('memoryCount');
+        const sessionTime = document.getElementById('sessionTime');
+        const responseTime = document.getElementById('responseTime');
+        
+        // Status elements
+        const connectionStatus = document.getElementById('connectionStatus');
+        const learningStatus = document.getElementById('learningStatus');
+        const memoryStatus = document.getElementById('memoryStatus');
+        const userStatus = document.getElementById('userStatus');
+        
+        // Command suggestions system
+        const commands = [
+            {cmd: '/help', desc: 'نمایش راهنما'},
+            {cmd: '/status', desc: 'وضعیت سیستم'},
+            {cmd: '/memory', desc: 'نمایش حافظه'},
+            {cmd: '/history', desc: 'تاریخچه مکالمات'},
+            {cmd: '/learned', desc: 'آمار یادگیری'},
+            {cmd: '/experience', desc: 'نمایش تجربه'},
+            {cmd: '/models', desc: 'مدل‌های موجود'},
+            {cmd: '/ask ', desc: 'پرسش از هوش مصنوعی دیگر'},
+            {cmd: '/news', desc: 'دریافت اخبار'},
+            {cmd: '/weather ', desc: 'آب و هوا'},
+            {cmd: '/mood', desc: 'نمایش حالت'},
+            {cmd: '/happy', desc: 'حالت خوشحال'},
+            {cmd: '/sad', desc: 'حالت غمگین'},
+            {cmd: '/excited', desc: 'حالت هیجان‌زده'},
+            {cmd: '/serious', desc: 'حالت جدی'},
+            {cmd: '/users', desc: 'نمایش کاربران'},
+            {cmd: '/teach ', desc: 'آموزش پاسخ'},
+            {cmd: '/learn ', desc: 'آموزش دانش'},
+            {cmd: '/recall ', desc: 'یادآوری موضوع'},
+            {cmd: '/clear', desc: 'پاک کردن چت'},
+            {cmd: '/new', desc: 'مکالمه جدید'}
+        ];
+        
+        let selectedSuggestion = -1;
+        
+        function showCommandSuggestions(input) {
+            const suggestions = document.getElementById('commandSuggestions');
+            
+            if (!input.startsWith('/')) {
+                suggestions.classList.remove('show');
+                return;
+            }
+            
+            const filtered = commands.filter(cmd => 
+                cmd.cmd.toLowerCase().includes(input.toLowerCase())
+            );
+            
+            if (filtered.length === 0) {
+                suggestions.classList.remove('show');
+                return;
+            }
+            
+            suggestions.innerHTML = filtered.map((cmd, index) => `
+                <div class="suggestion-item ${index === selectedSuggestion ? 'active' : ''}" 
+                     onclick="selectCommand('${cmd.cmd}')">
+                    <span class="suggestion-command">${cmd.cmd}</span>
+                    <span class="suggestion-desc">${cmd.desc}</span>
+                </div>
+            `).join('');
+            
+            suggestions.classList.add('show');
+        }
+        
+        function selectCommand(command) {
+            messageInput.value = command;
+            document.getElementById('commandSuggestions').classList.remove('show');
+            messageInput.focus();
+            selectedSuggestion = -1;
+        }
+        
+        function navigateSuggestions(direction) {
+            const suggestions = document.querySelectorAll('.suggestion-item');
+            if (suggestions.length === 0) return;
+            
+            selectedSuggestion += direction;
+            
+            if (selectedSuggestion < 0) selectedSuggestion = suggestions.length - 1;
+            if (selectedSuggestion >= suggestions.length) selectedSuggestion = 0;
+            
+            suggestions.forEach((item, index) => {
+                item.classList.toggle('active', index === selectedSuggestion);
+            });
+        }
+        
+        function selectActiveSuggestion() {
+            const activeSuggestion = document.querySelector('.suggestion-item.active');
+            if (activeSuggestion) {
+                const command = activeSuggestion.querySelector('.suggestion-command').textContent;
+                selectCommand(command);
+                return true;
+            }
+            return false;
+        }
+        
+        function updateStats() {
+            messageCount.textContent = stats.messages || 0;
+            learningCount.textContent = stats.learning || 0;
+            memoryCount.textContent = stats.memory || 0;
+            
+            const minutes = Math.floor((Date.now() - stats.startTime) / 60000);
+            sessionTime.textContent = minutes || 0;
+        }
+        
+        // Format markdown-like text for better display
+        function formatMessage(text) {
+            return text
+                // Bold text **text** -> <strong>text</strong>
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                // Code `text` -> <code>text</code>
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                // Bullet points • -> proper list items
+                .replace(/^• (.+)$/gm, '<li>$1</li>')
+                // Wrap consecutive list items in <ul>
+                .replace(/(<li>.*<\/li>\s*)+/gs, '<ul>$&</ul>')
+                // Line breaks
+                .replace(/\n/g, '<br>');
+        }
+        
+        function addMessage(message, isUser = false, hasLearning = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+            
+            let content = isUser ? message : formatMessage(message);
+            if (!isUser) {
+                content += `<div class="message-meta">⏰ ${new Date().toLocaleTimeString('fa-IR')}</div>`;
+                if (hasLearning) {
+                    content += '<div class="learning-indicator">یادگیری</div>';
+                    stats.learning++;
+                }
+                stats.memory++;
+                
+                // خواندن خودکار پاسخ Fox اگر فعال باشد
+                if (typeof autoSpeakResponse === 'function') {
+                    autoSpeakResponse(message);
+                }
+            }
+            
+            messageDiv.innerHTML = content;
+            chatArea.appendChild(messageDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+            
+            // آمار از دیتابیس میاد، نیازی به اضافه کردن محلی نیست
+            // stats.messages++; // حذف شد
+            // updateStats(); // حذف شد
+        }
+        
+        function showTyping() {
+            document.getElementById('typing').classList.add('show');
+        }
+        
+        function hideTyping() {
+            document.getElementById('typing').classList.remove('show');
+        }
+        
+        // تابع کمکی برای ارسال HTTP
+        function sendViaHTTP(msg, startTime = Date.now()) {
+            // لغو timeout اگر هنوز فعال باشه
+            if (httpFallbackTimeout) {
+                clearTimeout(httpFallbackTimeout);
+                httpFallbackTimeout = null;
+            }
+            
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: msg })
+            })
+            .then(response => response.json())
+            .then(data => {
+                hideTyping();
+                addMessage(data.response, false, true);
+                
+                // محاسبه و نمایش response time
+                const elapsed = Date.now() - startTime;
+                responseTime.textContent = `⚡ ${elapsed}ms`;
+                
+                sendButton.disabled = false;
+                messageInput.disabled = false;
+                sendButton.innerHTML = '📤 ارسال';
+                connectionStatus.innerHTML = '🟡 HTTP';
+            })
+            .catch(error => {
+                console.error('❌ HTTP خطا:', error);
+                hideTyping();
+                addMessage('❌ خطا در دریافت پاسخ', false);
+                sendButton.disabled = false;
+                messageInput.disabled = false;
+                sendButton.innerHTML = '📤 ارسال';
+            });
+        }
+        
+        function sendMessage(message = null) {
+            const msg = message || messageInput.value.trim();
+            if (!msg) return;
+            
+            if (sendButton.disabled) return;
+            
+            addMessage(msg, true);
+            if (!message) messageInput.value = '';
+            
+            sendButton.disabled = true;
+            messageInput.disabled = true;
+            sendButton.innerHTML = '⏳ ارسال...';
+            showTyping();
+            
+            console.log('📤 ارسال پیام:', msg);
+            
+            // ثبت زمان شروع در متغیر global
+            currentMessageStartTime = Date.now();
+            
+            // ارسال پیام
+            try {
+                if (socket.connected) {
+                    socket.emit('message', { message: msg });
+                    // HTTP fallback غیرفعال شد تا دوبار پاسخ نده
+                    // httpFallbackTimeout = setTimeout(() => {
+                    //     if (sendButton.disabled) {
+                    //         console.log('🔄 تغییر به HTTP...');
+                    //         sendViaHTTP(msg, currentMessageStartTime);
+                    //     }
+                    // }, 10000);
+                } else {
+                    console.log('🔄 WebSocket قطع است، استفاده از HTTP...');
+                    sendViaHTTP(msg, currentMessageStartTime);
+                }
+            } catch (error) {
+                console.error('❌ خطا در ارسال:', error);
+                sendViaHTTP(msg, currentMessageStartTime);
+            }
+        }
+        
+        function sendQuickCommand(command) {
+            // اگر دکمه غیرفعال باشه، دستور ارسال نکن
+            if (sendButton.disabled) return;
+            sendMessage(command);
+        }
+        
+        function clearChat() {
+            chatArea.innerHTML = `
+                <div class="message bot-message">
+                    🦊 چت پاک شد! ولی من همه چیز رو یادم می‌مونه 😊<br>
+                    حافظه و یادگیری من فعال باقی می‌مونه!
+                    <div class="learning-indicator">حافظه</div>
+                </div>
+            `;
+        }
+        
+        // WebSocket events
+        socket.on('connect', () => {
+            console.log('✅ WebSocket متصل شد');
+            connectionStatus.innerHTML = '🟢 آنلاین';
+            learningStatus.innerHTML = '🧠 یادگیری فعال';
+            memoryStatus.innerHTML = '💾 حافظه فعال';
+            userStatus.innerHTML = '👤 شناسایی شده';
+        });
+        
+        socket.on('disconnect', (reason) => {
+            console.log('❌ WebSocket قطع شد:', reason);
+            connectionStatus.innerHTML = '🔴 قطع شده';
+            learningStatus.innerHTML = '🧠 یادگیری متوقف';
+            memoryStatus.innerHTML = '💾 حافظه ذخیره شد';
+            userStatus.innerHTML = '👤 آفلاین';
+            
+            // فقط در صورت قطع غیرعادی تلاش برای اتصال مجدد
+            if (reason === 'io server disconnect') {
+                // سرور قطع کرده، تلاش برای اتصال مجدد
+                setTimeout(() => {
+                    socket.connect();
+                }, 2000);
+            }
+        });
+        
+        socket.on('error', (error) => {
+            console.error('❌ WebSocket خطا:', error);
+            connectionStatus.innerHTML = '🔴 خطا';
+        });
+        
+        socket.on('response', (data) => {
+            console.log('✅ پاسخ دریافت شد:', data.response.substring(0, 50));
+            
+            // لغو timeout HTTP fallback
+            if (httpFallbackTimeout) {
+                clearTimeout(httpFallbackTimeout);
+                httpFallbackTimeout = null;
+            }
+            
+            hideTyping();
+            addMessage(data.response, false, true);
+            
+            // محاسبه و نمایش response time
+            if (currentMessageStartTime) {
+                const elapsed = Date.now() - currentMessageStartTime;
+                responseTime.textContent = `⚡ ${elapsed}ms`;
+                currentMessageStartTime = null; // ریست کردن
+            }
+            
+            // فعال کردن دکمه ارسال
+            sendButton.disabled = false;
+            messageInput.disabled = false;
+            sendButton.innerHTML = '📤 ارسال';
+            connectionStatus.innerHTML = '🟢 آنلاین';
+            
+            loadRealStats();
+        });
+        
+        // Event listeners
+        sendButton.addEventListener('click', () => sendMessage());
+        clearBtn.addEventListener('click', clearChat);
+        
+        messageInput.addEventListener('input', (e) => {
+            showCommandSuggestions(e.target.value);
+        });
+        
+        messageInput.addEventListener('keydown', (e) => {
+            // اگر Enter زده شد و دکمه فعال باشه، پیام ارسال کن
+            if (e.key === 'Enter' && !sendButton.disabled) {
+                e.preventDefault();
+                sendMessage();
+                return;
+            }
+            
+            const suggestions = document.getElementById('commandSuggestions');
+            
+            if (suggestions.classList.contains('show')) {
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    navigateSuggestions(1);
+                } else if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    navigateSuggestions(-1);
+                } else if (e.key === 'Tab') {
+                    e.preventDefault();
+                    if (selectActiveSuggestion()) return;
+                } else if (e.key === 'Escape') {
+                    suggestions.classList.remove('show');
+                    selectedSuggestion = -1;
+                }
+            }
+            
+            if (e.key === 'Enter') {
+                if (suggestions.classList.contains('show') && selectedSuggestion >= 0) {
+                    selectActiveSuggestion();
+                } else {
+                    sendMessage();
+                }
+            }
+        });
+        
+        // Hide suggestions when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.input-container')) {
+                document.getElementById('commandSuggestions').classList.remove('show');
+                selectedSuggestion = -1;
+            }
+        });
+        
+        let stats = {
+            messages: 0,
+            learning: 0,
+            memory: 0,
+            startTime: Date.now()
+        };
+        
+        // Load real stats from database
+        async function loadRealStats() {
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000);
+                
+                const response = await fetch('/api/real-stats', {
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+                
+                const realStats = await response.json();
+                
+                console.log('Real stats loaded:', realStats);
+                
+                stats.messages = realStats.totalConversations || 0;
+                stats.learning = realStats.foxAgeMonths || 0; // سن Fox به ماه
+                stats.memory = realStats.totalDatasets || 0;
+                
+                updateStats();
+            } catch (error) {
+                console.log('Could not load real stats:', error);
+                // Use fallback - don't update stats if failed
+            }
+        }
+        
+        // Load stats on page load
+        loadRealStats();
+        
+        // Auto-focus and updates
+        messageInput.focus();
+        setInterval(updateStats, 1000);
+        
+        // هر دقیقه آمار واقعی رو بروزرسانی کن (برای سن Fox)
+        setInterval(loadRealStats, 60000);
+        
+        // Voice settings functions
+        function toggleAutoSpeak() {
+            const toggle = document.getElementById('autoSpeakToggle');
+            localStorage.setItem('autoSpeak', toggle.checked);
+        }
+        
+        // Load voice settings on page load
+        function loadVoiceSettings() {
+            const autoSpeak = localStorage.getItem('autoSpeak') === 'true';
+            document.getElementById('autoSpeakToggle').checked = autoSpeak;
+        }
+        
+        // Load settings when page loads
+        loadVoiceSettings();
+        
+        // Welcome message
+        setTimeout(() => {
+            addMessage('🎉 رابط کامل Fox AI آماده است! من آماده یادگیری و کمک هستم.', false, true);
+        }, 1000);
+    </script>
+</body>
+</html>

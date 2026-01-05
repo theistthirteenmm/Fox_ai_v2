@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Test</title>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <h1>WebSocket Test</h1>
+    <input type="text" id="messageInput" placeholder="پیام بنویسید..." value="سلام فاکس">
+    <button onclick="sendMessage()">ارسال</button>
+    <div id="messages"></div>
+    
+    <script>
+        const socket = io();
+        const messages = document.getElementById('messages');
+        
+        socket.on('connect', () => {
+            messages.innerHTML += '<p>✅ متصل شد</p>';
+        });
+        
+        socket.on('disconnect', () => {
+            messages.innerHTML += '<p>❌ قطع شد</p>';
+        });
+        
+        socket.on('response', (data) => {
+            messages.innerHTML += `<p><strong>پاسخ:</strong> ${data.response}</p>`;
+        });
+        
+        function sendMessage() {
+            const msg = document.getElementById('messageInput').value;
+            messages.innerHTML += `<p><strong>شما:</strong> ${msg}</p>`;
+            socket.emit('message', { message: msg });
+        }
+    </script>
+</body>
+</html>
